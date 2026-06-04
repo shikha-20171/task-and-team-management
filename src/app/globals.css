@@ -1,0 +1,1417 @@
+:root {
+  color: #111827;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-weight: 500;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --text-soft: #9ca3af;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --danger: #dc2626;
+  --success: #15803d;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --background-shell: #f3f4f6;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #111827;
+  --surface-muted: #172033;
+  --border: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --text-main: #e5eef9;
+  --text-muted: #9fb2c8;
+  --text-soft: #6f839d;
+  --accent: #60a5fa;
+  --accent-strong: #3b82f6;
+  --danger: #f87171;
+  --success: #4ade80;
+  --shadow: 0 18px 48px rgba(2, 8, 23, 0.46);
+  --background-shell: #09111f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background: var(--background-shell);
+  color: var(--text-main);
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 0.45rem 0.55rem 0.45rem 0.45rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+}
+
+.theme-toggle__thumb {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #ffffff));
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.theme-toggle__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding-right: 0.2rem;
+}
+
+.auth-layout > *,
+.dashboard-page > * {
+  animation: enter-up 420ms ease both;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+  gap: 2rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(243, 244, 246, 0.92)),
+    radial-gradient(circle at top left, rgba(96, 165, 250, 0.22), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.14), transparent 26%);
+  perspective: 1400px;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(243, 244, 246, 0.88)),
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.14), transparent 20%),
+    radial-gradient(circle at 88% 14%, rgba(14, 165, 233, 0.1), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(243, 244, 246, 0));
+}
+
+.auth-layout::before,
+.auth-layout::after,
+.dashboard-page::before,
+.dashboard-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-layout::before {
+  width: 18rem;
+  height: 18rem;
+  top: -5rem;
+  right: 12%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0));
+  filter: blur(8px);
+  animation: ambient-float 18s ease-in-out infinite;
+}
+
+.auth-layout::after {
+  width: 11rem;
+  height: 11rem;
+  bottom: 8%;
+  left: 4%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0));
+  filter: blur(6px);
+  animation: ambient-float 14s ease-in-out infinite reverse;
+}
+
+.dashboard-page::before {
+  width: 16rem;
+  height: 16rem;
+  top: 7rem;
+  right: -4rem;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0));
+  filter: blur(10px);
+  animation: ambient-float 22s ease-in-out infinite reverse;
+}
+
+.dashboard-page::after {
+  width: 13rem;
+  height: 13rem;
+  bottom: 5rem;
+  left: -2rem;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0));
+  filter: blur(8px);
+  animation: ambient-float 16s ease-in-out infinite;
+}
+
+.auth-layout > *,
+.dashboard-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-layout__orb {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-layout__orb--one {
+  width: 9rem;
+  height: 9rem;
+  top: 12%;
+  left: 44%;
+  animation: pulse-drift 10s ease-in-out infinite;
+}
+
+.auth-layout__orb--two {
+  width: 4.75rem;
+  height: 4.75rem;
+  top: 58%;
+  left: 10%;
+  animation: pulse-drift 13s ease-in-out infinite reverse;
+}
+
+.auth-layout__orb--three {
+  width: 6rem;
+  height: 6rem;
+  bottom: 10%;
+  right: 24%;
+  animation: pulse-drift 15s ease-in-out infinite;
+}
+
+.dashboard-header,
+.stats-section,
+.progress-section,
+.task-section,
+.team-section,
+.auth-hero,
+.auth-card,
+.page-state__card {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 250, 251, 0.96));
+  border-radius: 16px;
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  padding: 2rem;
+}
+
+.dashboard-header__eyebrow,
+.auth-hero__badge,
+.auth-card__brand,
+.page-state__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dashboard-header h1,
+.stats-section h2,
+.progress-section__header h2,
+.task-section__header h2,
+.team-section__header h2,
+.task-form-card__header h3,
+.team-panel h3,
+.task-card h3,
+.task-empty-state h3,
+.auth-hero h1,
+.auth-card h2,
+.page-state h1 {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+.dashboard-header h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.dashboard-header p,
+.stats-section__header p,
+.progress-section__header p,
+.task-section__header p,
+.team-section__header p,
+.task-form-card__header p,
+.team-panel p,
+.auth-hero p,
+.auth-card p,
+.field__hint,
+.auth-card__footer,
+.page-state p,
+.task-empty-state p,
+.task-card p,
+.task-card__meta dt,
+.stat-card__label {
+  color: var(--text-muted);
+}
+
+.auth-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-hero h1 {
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  max-width: 12ch;
+}
+
+.auth-hero__visual {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.auth-hero__image-card {
+  width: min(100%, 100%);
+  min-height: 19rem;
+  padding: 0.9rem;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(249, 250, 251, 0.92));
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  box-shadow:
+    0 30px 60px rgba(15, 23, 42, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  backdrop-filter: blur(8px);
+  animation: image-float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-8deg);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-hero__image {
+  display: block;
+  width: 100%;
+  min-height: 19rem;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  transform: translateZ(22px);
+}
+
+.auth-hero__image-overlay {
+  position: absolute;
+  inset: 0.9rem;
+  border-radius: 20px;
+  background:
+    linear-gradient(130deg, rgba(15, 23, 42, 0.02), rgba(15, 23, 42, 0.22)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 34%);
+  pointer-events: none;
+  transform: translateZ(26px);
+}
+
+.auth-hero::after {
+  content: '';
+  position: absolute;
+  inset: 8% auto auto 52%;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(148, 163, 184, 0.18);
+  opacity: 0.8;
+  animation: slow-spin 36s linear infinite;
+  pointer-events: none;
+}
+
+.auth-hero::before {
+  content: '';
+  position: absolute;
+  inset: auto auto 8% -6%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  filter: blur(10px);
+  animation: ambient-float 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.auth-hero__panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  transform-style: preserve-3d;
+}
+
+.metric-card,
+.stat-card,
+.team-panel,
+.team-card,
+.task-card,
+.task-form-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(249, 250, 251, 0.96), rgba(255, 255, 255, 0.92));
+  border-radius: 12px;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.metric-card,
+.stat-card,
+.team-card,
+.task-card {
+  padding: 1.1rem;
+}
+
+.metric-card:hover,
+.stat-card:hover,
+.team-card:hover,
+.task-card:hover {
+  transform: translateY(-4px) translateZ(8px) rotateX(4deg);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.team-panel:hover,
+.task-form-card:hover,
+.progress-panel:hover {
+  transform: translateY(-3px) rotateX(2deg);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+}
+
+.metric-card::before,
+.stat-card::before,
+.team-card::before,
+.task-card::before,
+.progress-panel::before,
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.5) 35%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 700ms ease;
+  pointer-events: none;
+}
+
+.metric-card:hover::before,
+.stat-card:hover::before,
+.team-card:hover::before,
+.task-card:hover::before,
+.progress-panel:hover::before,
+.auth-card:hover::before {
+  transform: translateX(130%);
+}
+
+.metric-card span {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.metric-card strong,
+.stat-card__value {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+.stat-card__value {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1;
+}
+
+.stats-section__header h2,
+.progress-section__header h2,
+.task-section__header h2,
+.team-section__header h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.stats-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.progress-section__header,
+.progress-layout,
+.progress-metrics,
+.progress-milestone {
+  display: grid;
+  gap: 1rem;
+}
+
+.progress-section__header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.progress-section__score,
+.progress-panel,
+.progress-metric,
+.progress-highlight,
+.progress-milestone {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: 12px;
+}
+
+.progress-section__score,
+.progress-metric,
+.progress-highlight,
+.progress-milestone {
+  padding: 1rem;
+}
+
+.progress-section__score span,
+.progress-metric span,
+.progress-highlight p,
+.progress-milestone p {
+  color: var(--text-muted);
+}
+
+.progress-section__score strong,
+.progress-metric strong,
+.progress-highlight h3,
+.progress-milestone h4 {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+.progress-section__score strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 2rem;
+}
+
+.progress-layout {
+  margin-top: 1.5rem;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.progress-panel {
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.progress-bar__track {
+  width: 100%;
+  height: 0.9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbeafe;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.24);
+  transition: width 420ms ease;
+  animation: bar-glow 3.4s ease-in-out infinite;
+}
+
+.progress-metrics {
+  margin-top: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.progress-metric strong {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 1.4rem;
+}
+
+.progress-highlight {
+  margin-top: 1rem;
+}
+
+.progress-highlight h3,
+.progress-milestone h4 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.progress-milestones {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.progress-milestone {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.progress-milestone__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+
+.progress-milestone__status--completed {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.progress-milestone__status--in-progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.progress-milestone__status--planned {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.task-toolbar {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.task-toolbar__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.task-toolbar__button {
+  justify-self: start;
+}
+
+.task-form-card {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+
+.task-form-card__header h3,
+.team-panel h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+.task-form,
+.team-form,
+.auth-form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.task-form__grid,
+.team-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.task-form__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.team-layout {
+  margin-top: 1.5rem;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.task-form__actions,
+.task-actions,
+.task-pagination,
+.task-pagination__pages,
+.task-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.field__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+
+.field__input--error {
+  border-color: var(--danger);
+}
+
+.field__textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field__hint,
+.field__error,
+.feedback {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.field__error,
+.feedback--error {
+  color: var(--danger);
+}
+
+.feedback--success {
+  color: var(--success);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox__indicator {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  position: relative;
+}
+
+.checkbox__input:checked + .checkbox__indicator {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox__input:checked + .checkbox__indicator::after {
+  content: '';
+  position: absolute;
+  left: 0.28rem;
+  top: 0.1rem;
+  width: 0.22rem;
+  height: 0.48rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.auth-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.auth-form__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.auth-form__note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.auth-link,
+.team-card__email {
+  color: var(--accent);
+}
+
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button--primary {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.26) 45%, transparent 75%);
+  transform: translateX(-140%);
+}
+
+.button--primary:hover:not(:disabled)::after {
+  animation: button-sheen 700ms ease;
+}
+
+.button--ghost {
+  color: var(--text-main);
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.button--full {
+  width: 100%;
+}
+
+.task-table-wrapper {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.task-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+}
+
+.task-table th,
+.task-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.task-table th {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.task-table__title {
+  min-width: 14rem;
+  font-weight: 700;
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+
+.task-badge--priority.task-badge--high,
+.task-badge--status.task-badge--pending {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.task-badge--priority.task-badge--medium,
+.task-badge--status.task-badge--in-progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.task-badge--priority.task-badge--low,
+.task-badge--status.task-badge--completed {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.task-empty-state {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-muted);
+}
+
+.task-empty-state h3,
+.task-empty-state p,
+.task-card h3,
+.task-card p,
+.task-card__meta dt,
+.task-card__meta dd,
+.team-card h3,
+.team-card p {
+  margin: 0;
+}
+
+.task-empty-state p {
+  margin-top: 0.5rem;
+}
+
+.task-cards {
+  display: none;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.task-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.task-pagination {
+  margin-top: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-page-pill {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.task-page-pill--active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.task-page-pill:hover {
+  transform: translateY(-1px);
+}
+
+.team-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.team-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.team-card__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface-muted) 88%, #e5e7eb);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-weight: 700;
+}
+
+.team-card__email {
+  display: inline-block;
+  margin-top: 1rem;
+  word-break: break-word;
+}
+
+.auth-card__footer {
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+}
+
+.auth-card-wrapper,
+.page-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card,
+.page-state__card {
+  width: min(100%, 460px);
+}
+
+.page-state {
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f3f4f6, #e5e7eb, #f3f4f6);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+html[data-theme='dark'] .auth-layout {
+  background:
+    linear-gradient(135deg, rgba(9, 17, 31, 0.96), rgba(14, 23, 39, 0.98)),
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.24), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 26%);
+}
+
+html[data-theme='dark'] .dashboard-page {
+  background:
+    linear-gradient(180deg, rgba(9, 17, 31, 0.96), rgba(12, 22, 36, 0.98)),
+    radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.14), transparent 20%),
+    radial-gradient(circle at 88% 14%, rgba(14, 165, 233, 0.1), transparent 18%);
+}
+
+html[data-theme='dark'] .dashboard-header,
+html[data-theme='dark'] .stats-section,
+html[data-theme='dark'] .progress-section,
+html[data-theme='dark'] .task-section,
+html[data-theme='dark'] .team-section,
+html[data-theme='dark'] .auth-hero,
+html[data-theme='dark'] .auth-card,
+html[data-theme='dark'] .page-state__card,
+html[data-theme='dark'] .metric-card,
+html[data-theme='dark'] .stat-card,
+html[data-theme='dark'] .team-panel,
+html[data-theme='dark'] .team-card,
+html[data-theme='dark'] .task-card,
+html[data-theme='dark'] .task-form-card,
+html[data-theme='dark'] .progress-panel,
+html[data-theme='dark'] .progress-section__score,
+html[data-theme='dark'] .progress-metric,
+html[data-theme='dark'] .progress-highlight,
+html[data-theme='dark'] .progress-milestone,
+html[data-theme='dark'] .task-table-wrapper {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(23, 32, 51, 0.92));
+}
+
+html[data-theme='dark'] .field__input,
+html[data-theme='dark'] .button--ghost,
+html[data-theme='dark'] .task-page-pill {
+  background: rgba(17, 24, 39, 0.92);
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .checkbox__indicator {
+  background: rgba(17, 24, 39, 0.92);
+}
+
+.skeleton--badge {
+  width: 7rem;
+  height: 1.8rem;
+}
+
+.skeleton--title {
+  width: 70%;
+  height: 2.5rem;
+  margin-top: 1rem;
+}
+
+.skeleton--copy {
+  width: 100%;
+  height: 1rem;
+  margin-top: 0.75rem;
+}
+
+.skeleton--copy-short {
+  width: 85%;
+}
+
+.skeleton--field {
+  width: 100%;
+  height: 4.5rem;
+}
+
+.skeleton--button {
+  width: 100%;
+  height: 3rem;
+}
+
+.skeleton--section-title {
+  width: 16rem;
+  height: 2rem;
+}
+
+.skeleton--section-copy {
+  width: 24rem;
+  max-width: 100%;
+  height: 1rem;
+  margin-top: 0.75rem;
+}
+
+.skeleton--stat-label {
+  width: 60%;
+  height: 1rem;
+}
+
+.skeleton--stat-value {
+  width: 45%;
+  height: 3rem;
+}
+
+.skeleton--progress-score {
+  width: 7rem;
+  height: 4.5rem;
+}
+
+.skeleton--progress-bar {
+  width: 100%;
+  height: 1rem;
+}
+
+.skeleton--progress-metric {
+  width: 100%;
+  height: 5rem;
+}
+
+.skeleton--table-row {
+  width: 100%;
+  height: 4rem;
+}
+
+.skeleton--team-card {
+  width: 100%;
+  height: 9rem;
+}
+
+.task-table-skeleton {
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0.8rem, -1rem, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1rem, -1.1rem, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bar-glow {
+  0%,
+  100% {
+    filter: saturate(1);
+  }
+
+  50% {
+    filter: saturate(1.15) brightness(1.02);
+  }
+}
+
+@keyframes button-sheen {
+  from {
+    transform: translateX(-140%);
+  }
+
+  to {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes image-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.45rem, 0);
+  }
+}
+
+.stats-grid > *:nth-child(1),
+.progress-milestones > *:nth-child(1),
+.task-cards > *:nth-child(1),
+.team-grid > *:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.stats-grid > *:nth-child(2),
+.progress-milestones > *:nth-child(2),
+.task-cards > *:nth-child(2),
+.team-grid > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.stats-grid > *:nth-child(3),
+.progress-milestones > *:nth-child(3),
+.task-cards > *:nth-child(3),
+.team-grid > *:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.stats-grid > *:nth-child(4),
+.progress-milestones > *:nth-child(4),
+.task-cards > *:nth-child(4),
+.team-grid > *:nth-child(4) {
+  animation-delay: 190ms;
+}
+
+.stats-grid > *,
+.progress-milestones > *,
+.task-cards > *,
+.team-grid > * {
+  animation: enter-up 420ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero__image-card {
+    transform: none;
+  }
+
+  .auth-hero::after {
+    inset: auto 0 2rem auto;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .auth-hero__panel,
+  .task-form__grid,
+  .team-layout,
+  .progress-layout,
+  .progress-section__header,
+  .progress-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-toolbar__filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-layout,
+  .dashboard-page {
+    padding: 1rem;
+  }
+
+  .auth-layout__orb--one,
+  .auth-layout__orb--three,
+  .dashboard-page::before {
+    display: none;
+  }
+
+  .theme-toggle {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+
+  .dashboard-header,
+  .stats-section,
+  .progress-section,
+  .task-section,
+  .team-section,
+  .auth-hero,
+  .auth-card,
+  .page-state__card,
+  .task-form-card {
+    padding: 1.5rem;
+  }
+
+  .auth-form__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-grid,
+  .team-grid,
+  .task-card__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .task-table-wrapper {
+    display: none;
+  }
+
+  .task-cards {
+    display: grid;
+  }
+
+  .task-toolbar__button,
+  .team-form .button,
+  .task-pagination__button {
+    width: 100%;
+  }
+
+  .task-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

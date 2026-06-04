@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Project dashboard",
+    "description": "Track tasks, team members, and current work status.",
+    "milestones": [
+      {
+        "id": "milestone-001",
+        "title": "Sprint planning sign-off",
+        "dueDate": "2026-06-04",
+        "status": "Completed"
+      },
+      {
+        "id": "milestone-002",
+        "title": "Dashboard release candidate",
+        "dueDate": "2026-06-09",
+        "status": "In Progress"
+      },
+      {
+        "id": "milestone-003",
+        "title": "Leadership review",
+        "dueDate": "2026-06-12",
+        "status": "Planned"
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "user-c0bcdce0-e42a-49f0-894d-eb38f682e04e",
+      "name": "shikha",
+      "email": "gourshikha2001@gmail.com",
+      "password": "shikha2001"
+    },
+    {
+      "id": "user-001",
+      "name": "Project Manager",
+      "email": "manager@pulseboard.dev",
+      "password": "password123"
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "member-001",
+      "name": "Ava Patel",
+      "role": "Product Manager",
+      "email": "ava.patel@pulseboard.dev"
+    },
+    {
+      "id": "member-002",
+      "name": "Noah Kim",
+      "role": "UX Designer",
+      "email": "noah.kim@pulseboard.dev"
+    },
+    {
+      "id": "member-003",
+      "name": "Liam Chen",
+      "role": "QA Engineer",
+      "email": "liam.chen@pulseboard.dev"
+    },
+    {
+      "id": "member-004",
+      "name": "Mia Garcia",
+      "role": "Operations Lead",
+      "email": "mia.garcia@pulseboard.dev"
+    },
+    {
+      "id": "member-005",
+      "name": "Ethan Ross",
+      "role": "Backend Engineer",
+      "email": "ethan.ross@pulseboard.dev"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Finalize sprint backlog",
+      "description": "Review incoming product requests and lock the work planned for the next sprint.",
+      "priority": "High",
+      "status": "In Progress",
+      "assignedUser": "Ava Patel",
+      "dueDate": "2026-06-05"
+    },
+    {
+      "id": "task-002",
+      "title": "Design onboarding flow",
+      "description": "Refine the first-time user journey for account setup and team invitations.",
+      "priority": "Medium",
+      "status": "Pending",
+      "assignedUser": "Noah Kim",
+      "dueDate": "2026-06-08"
+    },
+    {
+      "id": "task-003",
+      "title": "QA regression suite",
+      "description": "Run core task-management regressions before the next dashboard release candidate.",
+      "priority": "High",
+      "status": "Completed",
+      "assignedUser": "Liam Chen",
+      "dueDate": "2026-06-01"
+    },
+    {
+      "id": "task-004",
+      "title": "Prepare weekly leadership report",
+      "description": "Compile team velocity, blockers, and project health insights into one summary.",
+      "priority": "Low",
+      "status": "Pending",
+      "assignedUser": "Mia Garcia",
+      "dueDate": "2026-06-10"
+    },
+    {
+      "id": "task-005",
+      "title": "Update notification settings",
+      "description": "Ship the new notification preferences model for project-level alerts.",
+      "priority": "Medium",
+      "status": "In Progress",
+      "assignedUser": "Ava Patel",
+      "dueDate": "2026-06-07"
+    },
+    {
+      "id": "task-006",
+      "title": "Document API handoff",
+      "description": "Write integration notes for the backend team covering auth and task endpoints.",
+      "priority": "Low",
+      "status": "Completed",
+      "assignedUser": "Ethan Ross",
+      "dueDate": "2026-05-31"
+    }
+  ]
+}

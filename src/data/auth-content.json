@@ -1,0 +1,17 @@
+{
+  "metrics": [
+    { "label": "Active projects", "value": "18" },
+    { "label": "Open tasks", "value": "52" },
+    { "label": "Team members", "value": "14" }
+  ],
+  "login": {
+    "eyebrow": "Team Management",
+    "heroTitle": "Manage tasks and project work in one place.",
+    "heroDescription": "Sign in to view tasks, team members, and project progress."
+  },
+  "forgotPassword": {
+    "eyebrow": "Account Access",
+    "heroTitle": "Reset your password.",
+    "heroDescription": "Enter your email address to continue with password reset."
+  }
+}
